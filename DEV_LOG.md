@@ -1,0 +1,2 @@
+# Journey / Dev Log
+- 2026-02-06: I made the switch from Snowflake to BigQuery before I started building my RAW schema. I wanted to gain more experience using a cloud data service, however, dedicated resources cost money. BigQuery has a better "free tier" package than Snowflake's 30-day trial. For the longevity of the project I made the switch. 
