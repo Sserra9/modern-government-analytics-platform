@@ -1,36 +1,48 @@
 # Modern Government Analytics Platform
- This project implements a modern government analytics platform that simulates a regulated, government-facing SaaS environment. It demonstrates how raw operational data can be ingested, validated, transformed, and modeled into business-ready analytics tables using industry standard tools and best practices.
+## Project Overview
+This project demonstrates an <uu>end-to-end cloud-based data analytics pipeline</uu> using BigQuery, dbt, and Python to explore U.S. federal spending data. The platform focuses on the  <strong>Department of Health and Human Services (HHS)</strong>  to analyze grants, contracts, and other award spending. The goal is to provide insights into federal program funding, top recipients, and trends over time.
 
-## Purpose
- The goal of this project is to enhance my data engineering skills and showcase:
- - SQL data modeling
- - Data quality and auditability
- - Orchestrated data pipelines
- - Professional Git workflow
+The project is structured to mimic professional data engineering workflows, including RAW data ingestion, staging transformations, analytics models, and optional orchestration. It emphasizes best practices for data ingestion, transformation, and analytics while working with real-world data from USAspending.gov.
 
 ## Theme and Scope
-Exploring Agency Spending Oversight & Program Transparency
+<strong>Exploring Agency Spending Oversight & Program Transparency</strong>
 
-This project analyzes how federal agencies obligate funds over time, across programs, vendors, and organizational units using official Treasury data from USASpending APIs through https://www.usaspending.gov/.
+This project analyzes how the Department of Health and Human Services obligates funds over time, across programs, vendors, and organizational units using official Treasury data from USASpending APIs (https://www.usaspending.gov).
 
-In this project I will be exploring data from
+<p>Guiding Question:<br>
+<em>How does the HHS allocate federal funds across programs and recipients, and what trends or patterns can be observed in federal spending over time?</em></p>
 
 ## Architecture
-1. Raw Data (API) --> 
-2. Ingestion (Python) --> 
-3. Raw schema (Google BigQuery) --> 
-4. Staging -->
-5. Analytics Tables -->
-6. Apache Airflow (orchestration)
+1. <strong>RAW Layer</strong> – Stores data exactly as pulled from the USAspending API
+    - Awards summary
+    - Federal accounts
+    - Program activities
+    - Recipient and CFDA references
+
+2. <strong>STAGING Layer</strong> – Cleans and flattens RAW data for analysis
+    - stg_awards
+    - stg_recipients
+    - stg_program_activities
+    - stg_cfda
+
+3. <strong>ANALYTICS Layer</strong> – Aggregates data for reporting and dashboards
+    - Spend over time
+    - Spend by program activity
+    - Spend by state or recipient type
+    - Top recipients by award amount
+
+
+4. <strong>Orchestration</strong>
+    - Apache Airflow DAG schedules API pulls → RAW load → dbt STAGING → dbt ANALYTICS
+    - Docker ensures consistent environment across runs
 
 ## Tech Stack
-- Data Warehouse: Google BigQuery
-- Transformation & Modeling: dbt Core
-- Orchestration: Apache Airflow + Docker
-- Ingestion: Python
-- Version Control: Git + GitHub
-
-### Prerequisites
+- <strong>BigQuery (Cloud Data Warehouse)</strong> – Stores RAW, STAGING, and ANALYTICS tables
+- <strong>dbt (Data Build Tool)</strong> – Manages transformations, staging, and analytics models
+- <strong>Python</strong> – Pulls data from USAspending.gov APIs and loads into BigQuery
+- <strong>Docker</strong> – Standardizes environment for reproducible pipeline execution
+- <strong>Apache Airflow</strong> – Orchestrates API pulls, dbt runs, and analytics updates
+- <strong>Visualization Tools</strong> – Looker Studio, Tableau, or Power BI 
 
 ### Author
 Sean Serra
