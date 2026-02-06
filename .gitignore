@@ -1,4 +1,5 @@
 .env
 __pychache__/
 .venv/
+venv/
 .dbt target/
