@@ -11,3 +11,14 @@ This project utilizes the USASpending website (https://www.usaspending.gov/) and
 
 
 ## Payloads
+
+
+## File Stucture
+| File                 | Purpose                                                                      |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `utils.py`           | Generic helpers like `get_current_timestamp()` and `generate_batch_id()`     |
+| `api_client.py`      | `make_request_with_retries()`, `log_retry_error()`, any other API call logic |
+| `bigquery_loader.py` | Load data to BigQuery; keep functions here focused on DB operations          |
+| `payload.py`         | Build all payloads dynamically; one function per endpoint/payload type       |
+| `runner.py`          | Orchestrates the ingestion workflow                                          |
+| `validation.py`      | Validate the data before sending to BigQuery or other sinks                  |
